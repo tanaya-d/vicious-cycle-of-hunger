@@ -6,6 +6,7 @@
 </head>
 <body>
 <title>The Vicious Cycle of Hunger</title>
+<meta name="claude:search" content="An interactive ecosystem map of SDG 2 Zero Hunger, drawn as a wheel of 25 agents across five UN goals with a colour-coded interaction grid. Viewers explore links between agents, follow a vicious cycle and a spreading shock, and browse twelve turning points ranked by priority to Zero Hunger. A systems map or network diagram for sustainable development research.">
 <meta name="color-scheme" content="dark">
 <script>document.documentElement.setAttribute("data-theme","dark");</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -206,23 +207,46 @@ select{font:500 14px/1.2 var(--body);padding:9px 10px;border-radius:10px;border:
 .tnav button.tprev{margin-right:6px}
 .tnav button:hover,.tnav button:focus-visible{border-color:var(--ink)}
 .tnav button.on{background:var(--c);color:#fff;border-color:var(--c)}
-.pv text{font-family:var(--body);fill:var(--ink)}
-.pv .ttl{font:800 44px/1 var(--display);fill:var(--ink)}
-.pv .sub{font-size:22px;fill:var(--muted)}
-.pv .tier{font:800 40px/1 var(--display);fill:var(--ink)}
-.pv .tierl{font-size:15px;font-weight:700;letter-spacing:.12em;fill:var(--muted)}
-.pv .tile rect.bg{fill:var(--surface);stroke:var(--line);stroke-width:2}
-.pv .tile{cursor:pointer}
-.pv .tile:hover rect.bg,.pv .tile.on rect.bg{stroke:var(--ink)}
-.pv .tile .nm{font-size:26px;font-weight:700}
-.pv .tile .num{font-size:20px;font-weight:800;fill:#fff}
-.pv .tile .val{font-size:19px;font-weight:600;fill:var(--muted)}
-.pv .tile rect.track{fill:var(--soft)}
-.pv .arc{fill:none;stroke:var(--ink);stroke-opacity:.32;stroke-linecap:round}
-.pv .arc.on{stroke-opacity:.95}
-.pv.hov .arc:not(.on){stroke-opacity:.08}
-.pv.hov .tile:not(.on):not(.mate){opacity:.35}
-.pv .arcl{font-size:16px;font-weight:700;fill:var(--muted)}
+.pidx .h{margin:10px 0 12px}
+.pidx .sub{margin:0 0 26px}
+.ptier{border-top:2px solid var(--line);padding:22px 0 24px;transition:opacity .25s}
+.ptier.dim{opacity:.32}
+.ptier .tl{all:unset;cursor:pointer;display:flex;align-items:center;gap:16px;margin:0 0 16px;border-radius:999px}
+.ptier .tl:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.ptier .tb{font:800 32px/1 var(--display);background:var(--ink);color:var(--bg);border-radius:999px;padding:9px 20px}
+.ptier[data-p="2"] .tb{opacity:.7}.ptier[data-p="1"] .tb{opacity:.45}
+.ptier .tln{font:700 19px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ptile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:48px 1fr;gap:4px 16px;align-items:center;width:100%;min-height:116px;padding:14px 18px;margin:0;border:2px solid var(--line);border-left:8px solid var(--c);border-radius:18px;transition:opacity .2s,background .2s}
+.ptile:hover,.ptile:focus-visible,.ptile.on{border-color:var(--ink);border-left-color:var(--c)}
+.ptile.mate{background:var(--soft)}
+.pidx.hov .ptile:not(.on):not(.mate){opacity:.38}
+.ptile .pn{grid-row:span 2;width:48px;height:48px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font:700 23px/1 var(--body)}
+.ptile .pt{font:700 27px/1.15 var(--body)}
+.ptile .pm{font:400 19px/1.3 var(--body);color:var(--muted)}
+.pidx .foot{font:400 21px/1.4 var(--body);color:var(--muted);margin:10px 0 0;border-top:2px solid var(--line);padding-top:18px}
+.pidx .foot p{margin:0 0 8px}
+.kd{display:inline-block;width:16px;height:16px;border-radius:4px;margin:0 8px -2px 0}
+.kd+.kd,.foot .kd:not(:first-child){margin-left:14px}
+.wrow{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:16px 0 0}
+.wbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:12px;font:600 28px/1.2 var(--body);border:2px solid var(--line);border-left:6px solid var(--c);border-radius:999px;padding:8px 18px 8px 10px}
+.wbtn:hover,.wbtn:focus-visible{border-color:var(--ink);border-left-color:var(--c)}
+.wbtn .pn{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 17px/1 var(--body)}
+.wwhy{font:inherit;color:var(--muted)}
+.tnav .tback{font-size:20px;padding:0 18px;color:var(--ink)}
+.tnav .tprev{margin-left:auto}
+.tcard .k{font-size:19px;letter-spacing:.12em;margin:0 0 2px}
+.tabwrap{border-top:2px solid var(--line);padding-top:28px}
+.ttabs{display:inline-flex;gap:6px;background:var(--soft);padding:6px;border-radius:999px;margin:0 0 28px}
+.ttabs button{all:unset;cursor:pointer;font:600 22px/1 var(--body);padding:14px 26px;border-radius:999px;color:var(--ink)}
+.ttabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.ttabs button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tpanes{display:grid}
+.tpane{grid-area:1/1;visibility:hidden}
+.tpane.on{visibility:visible}
+.tpane .rlist{margin:0}
+.tpane .rlist li{font:400 27px/1.38 var(--body);color:var(--muted);margin-bottom:14px}
+
 .prio-badge{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:22px;padding:0 6px;border-radius:11px;background:var(--ink);color:var(--bg);font:700 12.5px/1 var(--body)}
 .tpgrp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .tpgrp .lbl{font:600 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:2px}
@@ -611,7 +635,7 @@ function renderLegend(){const L=document.getElementById("legend");
   let h=`<div class="grp"><span>Interaction level</span>${LEVELS.map(v=>`<button class="it" data-lvl="${v}"><span class="sw" style="background:${LV[v].col}"></span>${v>0?"+":"−"}${Math.abs(v)} ${LV[v].n}</button>`).join("")}</div>`;
   h+=`<div class="grp"><span>Lead STEEP</span>${STEEP.map(f=>`<span class="it"><span class="lbadge" style="background:${STEEP_COL[f]}">${f}</span>${STEEP_NAME[f]}</span>`).join("")}</div>`;
   if(st.mode==="shock") h+=`<div class="grp"><span>Shock waves</span><span class="it"><span class="sw" style="background:var(--heat0)"></span>Origin</span><span class="it"><span class="sw" style="background:var(--heat1)"></span>First wave</span><span class="it"><span class="sw" style="background:var(--heat2)"></span>Second wave</span><span class="it"><span class="sw" style="background:var(--heat3)"></span>Third wave</span><span class="it"><span class="sw" style="background:var(--soft);outline:1px solid var(--line)"></span>Not reached</span></div>`;
-  else if(st.mode==="turn") h+=`<div class="grp"><span>Turning points</span><span class="it"><span class="sw" style="background:${TPC.pos}"></span>Build on a link that helps</span><span class="it"><span class="sw" style="background:${TPC.neg}"></span>Turn around a link that hurts</span></div>`+(st.prio?`<div class="grp"><span>Priority to SDG 02</span><span class="it"><span class="prio-badge">+3</span>High</span><span class="it"><span class="prio-badge" style="opacity:.6">+2</span>Medium</span><span class="it"><span class="prio-badge" style="opacity:.35">+1</span>Lower</span><span class="it">Arc: share 2+ agents</span></div>`:"");
+  else if(st.mode==="turn") h+=`<div class="grp"><span>Turning points</span><span class="it"><span class="sw" style="background:${TPC.pos}"></span>Build on a link that helps</span><span class="it"><span class="sw" style="background:${TPC.neg}"></span>Turn around a link that hurts</span></div>`+(st.prio?`<div class="grp"><span>Priority to SDG 02</span><span class="it"><span class="prio-badge">+3</span>High</span><span class="it"><span class="prio-badge" style="opacity:.6">+2</span>Medium</span><span class="it"><span class="prio-badge" style="opacity:.35">+1</span>Lower</span></div>`:"");
   else h+=`<div class="grp"><span>Agent rank</span><span class="it">segment height +1 / +2 / +3</span><span>Pillars</span><span class="it">◆ So Ec En</span></div>`;
   L.innerHTML=h;
   L.querySelectorAll("[data-lvl]").forEach(b=>{b.onmouseenter=()=>{if(st.mode==="explore")focusLevel(+b.dataset.lvl)};b.onfocus=b.onmouseenter;b.onmouseleave=()=>{if(st.mode==="explore")restoreFocus()};b.onblur=b.onmouseleave;
@@ -639,7 +663,7 @@ function setMode(m){
   gLinks.interrupt().style("opacity",null); gCore.selectAll(".corecap").interrupt().style("opacity",null);
   gSDG.attr("display",null); gCore.attr("display","none"); EXP=null;
   const wide=m!=="explore"; setViewBox(wide,(was==="explore")!==(m==="explore"));
-  document.getElementById("hint").textContent={explore:"Hover an agent or a grid cell. Click to read the research. Scroll or use the buttons to zoom.",loop:"The vicious cycle moves to the centre and explodes out to the right. Click a card or a step to walk through it.",shock:"Click any agent on the wheel to start a shock there. Its story explodes out to the right.",turn:"Step through the twelve with the numbers on the card, the arrows, or your keyboard's ← → keys. Clicking an agent jumps to a response that involves it."}[m];
+  document.getElementById("hint").textContent={explore:"Hover an agent or a grid cell. Click to read the research. Scroll or use the buttons to zoom.",loop:"The vicious cycle moves to the centre and explodes out to the right. Click a card or a step to walk through it.",shock:"Click any agent on the wheel to start a shock there. Its story explodes out to the right.",turn:"Start with the priority index. Click a turning point to read it, or +3, +2 or +1 to focus that group. ← → steps through them in priority order, and Esc goes back."}[m];
   renderLegend(); document.getElementById("modebar").innerHTML="";
   if(m==="explore") showDefault();
   if(m==="loop") runLoop();
@@ -942,65 +966,62 @@ const PRIO_TXT={3:"Highest priority to SDG 02",2:"Medium priority to SDG 02",1:"
 const fmt=v=>Number.isInteger(v)?String(v):v.toFixed(1);
 const withTxt=t=>t.with.length?t.with.map(w=>`${w.t.n}. ${w.t.chip}`).join(", "):"none (shares fewer than two agents with any other)";
 
-function showPriority(){st.prio=true;clearTimers();hideTip();resetPaint();ags.classed("sel",false);
-  keepFocus(PRIM_AG,d=>d.l&&(isPrim(d.row)||isPrim(d.col))&&isPrim(d.row));
+const TIER_N={3:"High",2:"Medium",1:"Lower"};
+const lc=x=>/^.[A-Z]/.test(x)?x:x.charAt(0).toLowerCase()+x.slice(1);
+const andList=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+const nmL=ids=>andList(ids.map(id=>lc(A[id].short)));
+const ORD=["","1st","2nd","3rd","4th","5th","6th","7th","8th","9th","10th","11th","12th"];
+function reachText(t){const dir=t.set.filter(isPrim).sort((x,y)=>A[x].pri-A[y].pri);
+  const via=[],hop=[];t.set.filter(id=>!isPrim(id)).forEach(id=>PRIM_AG.filter(b=>!t.set.includes(b)&&linkOf(id,b)).forEach(b=>{if(!via.includes(id))via.push(id);if(!hop.includes(b))hop.push(b);}));
+  hop.sort((x,y)=>A[x].pri-A[y].pri);
+  const lead=`${ORD[t.rank]} of 12 for how much of Zero Hunger it reaches. `;
+  if(dir.length&&hop.length) return lead+`It acts directly on ${nmL(dir)}, and reaches ${nmL(hop)} through ${nmL(via)}.`;
+  if(dir.length) return lead+`It acts directly on ${nmL(dir)}.`;
+  return lead+`It doesn't act on a Zero Hunger agent directly, but reaches ${nmL(hop)} through ${nmL(via)}.`;}
+function tierFocus(p){const ts=p?TP_RANK.filter(t=>t.prio===p):null;
+  if(!ts){keepFocus(PRIM_AG,d=>d.l&&isPrim(d.row));return;}
+  const ids=new Set(),L=new Set();ts.forEach(t=>{t.set.forEach(x=>ids.add(x));t.L.forEach(l=>L.add(l));});keepFocus([...ids],d=>d.l&&L.has(d.l));}
+function showPriority(p,quiet){st.prio=true;st.tier=p||0;clearTimers();hideTip();resetPaint();ags.classed("sel",false);renderLegend();
+  tierFocus(st.tier);
   gStory.selectAll("*").remove();
-  const g=gStory.append("g").attr("class","pv");
-  const X0=CARD.x, TX=X0+96, TW=500, TH=96, GAP=14, TGAP=40, AX=TX+TW+14;
-  g.append("text").attr("class","ttl").attr("x",X0).attr("y",-790).text("Which turning points matter most");
-  g.append("text").attr("class","sub").attr("x",X0).attr("y",-748).text("Ranked by how much of SDG 02 each one reaches through the map.");
-  const rowsH=TP.length*TH+(TP.length-1)*GAP+2*TGAP, y0=-700+((1560-rowsH)/2>0?0:0);
-  const Y={};let y=-690;
-  [3,2,1].forEach(p=>{const ts=TP_RANK.filter(t=>t.prio===p);const top=y;
-    ts.forEach(t=>{Y[t.n]=y;y+=TH+GAP;});
-    const mid=(top+y-GAP)/2;
-    g.append("rect").attr("x",X0).attr("y",top).attr("width",4).attr("height",y-GAP-top).attr("rx",2).style("fill","var(--ink)").style("opacity",p===3?1:p===2?.6:.3);
-    g.append("text").attr("class","tier").attr("x",X0+22).attr("y",mid+4).text("+"+p);
-    g.append("text").attr("class","tierl").attr("x",X0+22).attr("y",mid+30).text(p===3?"HIGH":p===2?"MEDIUM":"LOWER");
-    y+=TGAP-GAP+GAP;});
-  const maxT=TP_RANK[0].reach.total;
-  // arcs between turning points that work together
-  const ag=g.append("g");
-  const arcs=ag.selectAll("path").data(TP_WITH).join("path").attr("class","arc")
-    .attr("d",w=>{const ya=Y[w.a.n]+TH/2,yb=Y[w.b.n]+TH/2,d=Math.abs(yb-ya),rx=Math.min(230,36+d*0.3);return `M${AX},${ya}A${rx},${d/2} 0 0 ${ya<yb?1:0} ${AX},${yb}`;})
-    .attr("stroke-width",w=>2+w.sh.length*2.2)
-    .on("mouseenter",(e,w)=>tip(e,`<b>${w.a.n}. ${esc(w.a.chip)} + ${w.b.n}. ${esc(w.b.chip)}</b>Both act on ${w.sh.map(id=>esc(A[id].short)).join(", ")}.`)).on("mousemove",moveTip).on("mouseleave",hideTip);
-  const tiles=g.selectAll("g.tile").data(TP_RANK).join("g").attr("class","tile").attr("transform",t=>`translate(${TX},${Y[t.n]})`)
-    .attr("tabindex",0).attr("role","button").attr("aria-label",t=>`${t.n}. ${t.chip}, priority +${t.prio}, reach ${fmt(t.reach.total)}`);
-  tiles.append("rect").attr("class","bg").attr("width",TW).attr("height",TH).attr("rx",16);
-  tiles.append("rect").attr("x",0).attr("y",0).attr("width",10).attr("height",TH).attr("rx",5).style("fill",t=>t.col);
-  tiles.append("circle").attr("cx",48).attr("cy",TH/2).attr("r",22).style("fill",t=>t.col);
-  tiles.append("text").attr("class","num").attr("x",48).attr("y",TH/2+1).attr("text-anchor","middle").attr("dominant-baseline","middle").text(t=>t.n);
-  tiles.append("text").attr("class","nm").attr("x",86).attr("y",38).text(t=>t.chip);
-  tiles.append("rect").attr("class","track").attr("x",86).attr("y",56).attr("width",300).attr("height",12).attr("rx",6);
-  tiles.append("rect").attr("x",86).attr("y",56).attr("height",12).attr("rx",6).style("fill",t=>t.col).attr("width",t=>Math.max(6,300*t.reach.total/maxT));
-  tiles.append("text").attr("class","val").attr("x",398).attr("y",67).text(t=>`reach ${fmt(t.reach.total)}`);
-  const hov=t=>{g.classed("hov",!!t);
-    tiles.classed("on",u=>u===t).classed("mate",u=>!!t&&t.with.some(w=>w.t===u));
-    arcs.classed("on",w=>!!t&&(w.a===t||w.b===t));
-    if(t){const L=new Set(t.L);setFocus(t.set,d=>d.l&&L.has(d.l));} else restoreFocus();};
-  tiles.on("mouseenter",(e,t)=>hov(t)).on("mouseleave",()=>hov(null)).on("focus",(e,t)=>hov(t)).on("blur",()=>hov(null))
-    .on("click",(e,t)=>{e.stopPropagation();showTurn(TP.indexOf(t));})
-    .on("keydown",(e,t)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showTurn(TP.indexOf(t));}});
-  g.append("text").attr("class","arcl").attr("x",AX+16).attr("y",-700).text("ARCS: WORK TOGETHER");
-  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(!reduce){tiles.style("opacity",0).transition().delay((t,i)=>i*60).duration(380).style("opacity",1).on("end",function(){d3.select(this).style("opacity",null)});
-    arcs.each(function(){const L=this.getTotalLength();d3.select(this).attr("stroke-dasharray",L).attr("stroke-dashoffset",L).transition().delay(800).duration(900).ease(d3.easeCubicInOut).attr("stroke-dashoffset",0).on("end",function(){d3.select(this).attr("stroke-dasharray",null)});});}
-  tpChips(); prioPanel(); renderLegend();}
-function prioPanel(){
-  panel.innerHTML=`<div class="eyebrow">4 · Turning points · priority</div><h2>Which turning points matter most to SDG 02</h2>
+  const gl=gStory.append("g");
+  const fo=gStory.append("foreignObject").attr("x",CARD.x).attr("width",CARD.w).attr("y",-900).attr("height",1800);
+  const tile=t=>`<button class="ptile" data-i="${TP.indexOf(t)}" style="--c:${t.col}" aria-label="${t.n}. ${esc(t.chip)}, priority +${t.prio}"><span class="pn">${t.n}</span><span class="pt">${esc(t.chip)}</span><span class="pm">${esc(t.title)}</span></button>`;
+  const div=fo.append("xhtml:div").attr("class","tcard pidx")
+    .html(`<div class="k">Turning points · priority to SDG 02</div><div class="h">Where to break the cycle first</div><div class="sub">Twelve responses, ranked by how much of Zero Hunger each one reaches through the map: the agents it acts on, and the ones it reaches through them. Pick one to read it.</div>${[3,2,1].map(q=>`<div class="ptier${st.tier&&st.tier!==q?" dim":""}" data-p="${q}"><button class="tl" data-tier="${q}" aria-pressed="${st.tier===q}"><span class="tb">+${q}</span><span class="tln">${TIER_N[q]} priority</span></button><div class="pgrid">${TP_RANK.filter(t=>t.prio===q).map(tile).join("")}</div></div>`).join("")}<div class="foot"><p><span class="kd" style="background:${TPC.pos}"></span>Builds on a link that already helps. <span class="kd" style="background:${TPC.neg}"></span>Turns around a link that hurts.</p><p>Point at one to see the agents it acts on. The cards that stay lit work with it, because they act on some of the same agents.</p></div>`);
+  const hgt=Math.min(1800,div.node().offsetHeight||1400), top=-hgt/2; fo.attr("y",top).attr("height",hgt+4);
+  const reduce=quiet||matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const threads=(t,el)=>{gl.selectAll("*").remove();if(!t)return;
+    const yc=top+el.offsetTop+el.offsetHeight/2;
+    const ids=t.set.slice().sort((x,y)=>Math.sin(rad(A[x].ang))-Math.sin(rad(A[y].ang)));const n=ids.length,span=Math.min(el.offsetHeight-24,n*12);
+    const G=ids.map((id,k)=>{const a=A[id];const y=yc-span/2+(n>1?k*span/(n-1):span/2);const lr=labR(a),R=Math.max(800+k*14,lr+26),p0=P(lr,a.ang),p1=P(R,a.ang);
+      const th=Math.asin(Math.max(-0.98,Math.min(0.98,y/R)))*180/Math.PI,end=P(R,th);let d=th-a.ang;while(d>180)d-=360;while(d<-180)d+=360;
+      return {p0,path:`M${p0[0]},${p0[1]}L${p1[0]},${p1[1]}A${R},${R} 0 0 ${d>0?1:0} ${end[0]},${end[1]}L${CARD.x},${y}`};});
+    gl.selectAll("path").data(G).join("path").attr("class","exl").attr("d",g=>g.path).style("stroke",t.col).attr("stroke-width",3).attr("opacity",.7);
+    gl.selectAll("circle").data(G).join("circle").attr("class","exdot").attr("cx",g=>g.p0[0]).attr("cy",g=>g.p0[1]).attr("r",8).style("fill",t.col);};
+  const tiles=div.selectAll(".ptile");
+  const hov=(t,el)=>{div.classed("hov",!!t);tiles.classed("on",function(){return !!t&&+this.dataset.i===TP.indexOf(t);})
+      .classed("mate",function(){return !!t&&t.with.some(w=>TP.indexOf(w.t)===+this.dataset.i);});
+    threads(t,el); if(t){const L=new Set(t.L);setFocus(t.set,d=>d.l&&L.has(d.l));} else restoreFocus();};
+  tiles.on("mouseenter",function(){hov(TP[+this.dataset.i],this);}).on("focus",function(){hov(TP[+this.dataset.i],this);})
+    .on("mouseleave",()=>hov(null)).on("blur",()=>hov(null))
+    .on("click",function(e){e.stopPropagation();showTurn(+this.dataset.i);});
+  div.selectAll(".tl").on("click",function(e){e.stopPropagation();const q=+this.dataset.tier;showPriority(st.tier===q?0:q,true);});
+  if(!reduce) fo.style("opacity",0).transition().duration(450).style("opacity",1);
+  tpChips(); prioPanel();}
+function prioPanel(){const tiers=st.tier?[st.tier]:[3,2,1];
+  panel.innerHTML=`<div class="eyebrow">4 · Turning points · priority</div><h2>${st.tier?`+${st.tier} · ${TIER_N[st.tier]} priority`:"Where to break the cycle first"}</h2>
   <p>I ranked the twelve turning points by how much of SDG 02 each one reaches through the map. A turning point that acts on a high-priority SDG 02 agent through a strong link counts the most. Agents it reaches one step away, through the other agents it acts on, count at half weight.</p>
   <p class="src">Reach = for each link it acts on, (6 − the SDG 02 agent's priority) × the interaction level, plus half that for SDG 02 agents one step away. The twelve are split into thirds: +3, +2 and +1.</p>
-  ${[3,2,1].map(p=>`<h3>+${p} · ${PRIO_TXT[p].replace(" to SDG 02","")}</h3><ul class="conn">${TP_RANK.filter(t=>t.prio===p).map(t=>`<li><button data-tpp="${TP.indexOf(t)}"><span class="sw" style="background:${t.col}"></span><span class="nm">${t.n}. ${esc(t.chip)} <span class="src">· reach ${fmt(t.reach.total)}</span></span><span class="rt">${esc(t.title)}</span></button></li>`).join("")}</ul>`).join("")}
+  ${tiers.map(p=>`<h3>+${p} · ${TIER_N[p]} priority</h3><ul class="conn">${TP_RANK.filter(t=>t.prio===p).map(t=>`<li><button data-tpp="${TP.indexOf(t)}"><span class="sw" style="background:${t.col}"></span><span class="nm">${t.n}. ${esc(t.chip)} <span class="src">· reach ${fmt(t.reach.total)}</span></span><span class="rt">${esc(t.title)}</span></button></li>`).join("")}</ul>`).join("")}
   <h3>Working together</h3>
-  <p class="src">Turning points that act on two or more of the same agents. The thicker the arc, the more agents they share.</p>
-  <ul class="conn">${TP_WITH.slice().sort((x,y)=>y.sh.length-x.sh.length).map(w=>`<li><div><span class="sw" style="background:var(--ink)"></span><span class="nm">${w.a.n}. ${esc(w.a.chip)} + ${w.b.n}. ${esc(w.b.chip)} <span class="src">· ${w.sh.length} shared</span></span><span class="rt">${w.sh.map(id=>esc(A[id].short)).join(", ")}</span></div></li>`).join("")}</ul>`;
+  <p class="src">Turning points that act on two or more of the same agents.</p>
+  <ul class="conn">${TP_WITH.slice().sort((x,y)=>y.sh.length-x.sh.length).filter(w=>!st.tier||w.a.prio===st.tier||w.b.prio===st.tier).map(w=>`<li><div><span class="sw" style="background:var(--ink)"></span><span class="nm">${w.a.n}. ${esc(w.a.chip)} + ${w.b.n}. ${esc(w.b.chip)} <span class="src">· ${w.sh.length} shared</span></span><span class="rt">${w.sh.map(id=>esc(A[id].short)).join(", ")}</span></div></li>`).join("")}</ul>`;
   panel.querySelectorAll("[data-tpp]").forEach(b=>b.onclick=()=>showTurn(+b.dataset.tpp));}
-function tpChips(){const g=(pos,lbl)=>`<div class="tpgrp"><span class="lbl">${lbl}</span>${TP.filter(t=>t.pos===pos).map(t=>`<button class="chip" data-tp="${TP.indexOf(t)}" aria-pressed="${!st.prio&&TP.indexOf(t)===st.tp}"><span class="num" style="color:${!st.prio&&st.tp===TP.indexOf(t)?"inherit":t.col}">${t.n}</span>${t.chip}</button>`).join("")}</div>`;
+function tpChips(){const cur=st.prio?st.tier:TP[st.tp].prio;
   const mb=document.getElementById("modebar");
-  mb.innerHTML=`<div class="tpgrp"><span class="lbl">Rank</span><button class="chip" data-prio aria-pressed="${!!st.prio}">All twelve by priority</button></div>`+g(true,"Build on")+g(false,"Turn around");
-  mb.querySelector("[data-prio]").onclick=()=>showPriority();
-  mb.querySelectorAll("[data-tp]").forEach(b=>b.onclick=()=>showTurn(+b.dataset.tp));}
+  mb.innerHTML=`<div class="tpgrp"><span class="lbl">Priority to SDG 02</span>${[0,3,2,1].map(p=>`<button class="chip" data-pt="${p}" aria-pressed="${cur===p}">${p?`<span class="num">+${p}</span>${TIER_N[p]}`:"All twelve"}</button>`).join("")}</div>`;
+  mb.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>showPriority(+b.dataset.pt));}
 function tpOpp(t){return `<div class="opp" style="--c:${t.col}"><div class="ol">Strategic opportunity · ${esc(t.chip)}</div><p class="ot">${esc(t.opp)}</p><p class="om"><b>Measured by:</b> ${esc(t.meas)}</p><p class="om"><b>Moves the world closer to:</b> ${esc(t.goal.join(", and "))}.</p></div>`;}
 const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
 function tpSentence(t,cls){return `<p class="${cls}"><b>Implication</b>${esc(t.imp)}</p><p class="${cls}"><b>Response</b>${esc(t.res)}</p><p class="${cls}"><b>Strategic insight</b>${esc(t.ins)}</p>`;}
@@ -1008,26 +1029,29 @@ function tpPanel(t){
   panel.innerHTML=`<div class="eyebrow">4 · Turning points</div><h2>${t.n}. ${esc(t.title)}</h2>
   <div class="tagrow"><span class="pill"><span class="sw" style="background:${t.col}"></span>${t.pos?"Positive · build on it":"Negative · turn it around"}</span></div>
   <p class="src">${esc(t.cat)}</p>
-  <div class="tagrow"><span class="pill"><span class="prio-badge">+${t.prio}</span>${PRIO_TXT[t.prio]} · ${t.rank} of 12</span></div>
-  <p class="src">Works with: ${esc(withTxt(t))}</p>
+  <div class="tagrow"><span class="pill"><span class="prio-badge">+${t.prio}</span>${PRIO_TXT[t.prio]}</span></div>
+  <p class="src">${esc(reachText(t))}${t.with.length?` Works together with ${esc(andList(t.with.map(w=>w.t.n+". "+w.t.chip)))}.`:""}</p>
   ${tpOpp(t)}
   <h3>The reasoning</h3>${tpSentence(t,"tsent")}
   <h3>The research</h3><ul class="tdata">${t.data.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>
   <h3>Links it acts on</h3><ul class="conn">${t.L.map(l=>`<li><div><span class="sw" style="background:${LV[l.s].col}"></span><span class="nm">${esc(A[l.a].short)} → ${esc(A[l.b].short)}${lvTag(l.s)}</span><span class="rt">${esc(l.txt)}</span></div></li>`).join("")}</ul>
-  <h3>All twelve</h3><ul class="conn">${TP.map((x,i)=>`<li><button data-tpp="${i}"><span class="sw" style="background:${x.col}"></span><span class="nm">${x.n}. ${esc(x.chip)}</span><span class="rt">${esc(x.title)}</span></button></li>`).join("")}</ul>
+  <h3>All twelve, by priority</h3><ul class="conn">${TP_RANK.map(x=>`<li><button data-tpp="${TP.indexOf(x)}"><span class="sw" style="background:${x.col}"></span><span class="nm">+${x.prio} · ${x.n}. ${esc(x.chip)}</span><span class="rt">${esc(x.title)}</span></button></li>`).join("")}</ul>
   <p class="note">Each turning point answers one implication from my Assignment 8 work: positive implications get a response that builds on them, negative ones a response that improves, reverses or removes them.</p>`;
   panel.querySelectorAll("[data-tpp]").forEach(b=>b.onclick=()=>showTurn(+b.dataset.tpp));}
-function showTurn(i,quiet){st.tp=i;st.prio=false;renderLegend();const t=TP[i];clearTimers();hideTip();
+function showTurn(i,quiet){if(!st.tab)st.tab="r";st.tp=i;st.prio=false;renderLegend();const t=TP[i];clearTimers();hideTip();
   resetPaint(); const set=new Set(t.set), L=new Set(t.L);
   ags.style("opacity",null); keepFocus(t.set,d=>d.l&&L.has(d.l)); ags.classed("sel",false);
   gStory.selectAll("*").remove();
   const fo=gStory.append("foreignObject").attr("x",CARD.x).attr("width",CARD.w).attr("y",-900).attr("height",1800);
   const div=fo.append("xhtml:div").attr("class","tcard").style("border-color",t.col)
-    .html(`<div class="tnav"><button class="tprev" aria-label="Previous turning point">‹</button>${TP.map((x,j)=>`<button class="tnum${j===i?" on":""}" data-j="${j}" style="--c:${x.col}" aria-label="Turning point ${x.n}: ${esc(x.chip)}">${x.n}</button>`).join("")}<button class="tnext" aria-label="Next turning point">›</button></div><div class="h">${t.n}. ${esc(t.chip)}</div><div class="sub">Responds to ${t.pos?"a positive":"a negative"} implication: ${esc(t.title.charAt(0).toLowerCase()+t.title.slice(1))}</div><p class="ot" style="border-color:${t.col}">${esc(t.opp)}</p><div class="meta"><div><span class="ml">Priority to SDG 02</span>+${t.prio} · ranked ${t.rank} of 12${t.with.length?` · works with ${esc(t.with.map(w=>w.t.n+". "+w.t.chip).join(", "))}`:""}</div><div><span class="ml">Measured by</span>${esc(cap(t.meas))}</div><div><span class="ml">Moves the world closer to</span>${esc(cap(t.goal.join(", and ")))}.</div></div><div class="secl">The reasoning</div>${tpSentence(t,"ln")}<button class="rtog" aria-expanded="${!!st.res}">${st.res?"Hide the research ▴":"Show the research ▾"}</button>${st.res?`<ul class="rlist">${t.data.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>`:""}`);
-  div.select(".rtog").on("click",e=>{e.stopPropagation();st.res=!st.res;showTurn(i,true);});
-  div.selectAll(".tnum").on("click",function(e){e.stopPropagation();showTurn(+this.dataset.j);});
-  div.select(".tprev").on("click",e=>{e.stopPropagation();showTurn((i+TP.length-1)%TP.length);});
-  div.select(".tnext").on("click",e=>{e.stopPropagation();showTurn((i+1)%TP.length);});
+    .html(`<div class="tnav"><button class="tback" aria-label="Back to all priorities">‹ All priorities</button><button class="tprev" aria-label="Previous turning point by priority">‹</button><button class="tnext" aria-label="Next turning point by priority">›</button></div><div class="k">+${t.prio} · ${TIER_N[t.prio]} priority · ${TP_RANK.filter(x=>x.prio===t.prio).indexOf(t)+1} of ${TP_RANK.filter(x=>x.prio===t.prio).length}</div><div class="h">${t.n}. ${esc(t.chip)}</div><div class="sub">Responds to ${t.pos?"a positive":"a negative"} implication: ${esc(t.title.charAt(0).toLowerCase()+t.title.slice(1))}</div><p class="ot" style="border-color:${t.col}">${esc(t.opp)}</p><div class="meta"><div><span class="ml">Measured by</span>${esc(cap(t.meas))}</div><div><span class="ml">Moves the world closer to</span>${esc(cap(t.goal.join(", and ")))}.</div></div><div class="tabwrap"><div class="ttabs" role="tablist"><button role="tab" data-tab="r" aria-selected="${st.tab==="r"}">Reasoning</button><button role="tab" data-tab="s" aria-selected="${st.tab==="s"}">Research</button><button role="tab" data-tab="c" aria-selected="${st.tab==="c"}">Connections</button></div><div class="tpanes"><div class="tpane${st.tab==="r"?" on":""}" role="tabpanel">${tpSentence(t,"ln")}</div><div class="tpane${st.tab==="s"?" on":""}" role="tabpanel"><ul class="rlist">${t.data.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div><div class="tpane${st.tab==="c"?" on":""}" role="tabpanel"><div class="meta"><div><span class="ml">Why it's +${t.prio}</span>${esc(reachText(t))}</div><div><span class="ml">Works together with</span>${t.with.length?t.with.map(w=>`<div class="wrow"><button class="wbtn" data-j="${TP.indexOf(w.t)}" style="--c:${w.t.col}"><span class="pn">${w.t.n}</span>${esc(w.t.chip)}</button><span class="wwhy">Both act on ${esc(nmL(w.sh))}.</span></div>`).join(""):"None. It shares fewer than two agents with any other turning point."}</div></div></div></div></div>`);
+  div.selectAll("[data-tab]").on("click",function(e){e.stopPropagation();st.tab=this.dataset.tab;
+    div.selectAll("[data-tab]").attr("aria-selected",function(){return this.dataset.tab===st.tab;});
+    div.selectAll(".tpane").classed("on",(d,k,n)=>["r","s","c"][k]===st.tab);});
+  div.select(".tback").on("click",e=>{e.stopPropagation();showPriority(0);});
+  div.selectAll(".wbtn").on("click",function(e){e.stopPropagation();showTurn(+this.dataset.j);});
+  div.select(".tprev").on("click",e=>{e.stopPropagation();stepTurn(-1);});
+  div.select(".tnext").on("click",e=>{e.stopPropagation();stepTurn(1);});
   const hgt=Math.min(1800,div.node().offsetHeight||1400), top=-hgt/2; fo.attr("y",top).attr("height",hgt+4);
   const ids=t.set.slice().sort((x,y)=>Math.sin(rad(A[x].ang))-Math.sin(rad(A[y].ang)));
   const n=ids.length, span=Math.min(hgt-160,n*44), yA=top+90;
@@ -1040,9 +1064,10 @@ function showTurn(i,quiet){st.tp=i;st.prio=false;renderLegend();const t=TP[i];cl
   if(!reduce){ln.each(function(){const Lg=this.getTotalLength();d3.select(this).attr("stroke-dasharray",Lg).attr("stroke-dashoffset",Lg).transition().duration(900).ease(d3.easeCubicInOut).attr("stroke-dashoffset",0).on("end",function(){d3.select(this).attr("stroke-dasharray",null)});});
     fo.style("opacity",0).transition().delay(450).duration(450).style("opacity",1);}
   tpChips(); tpPanel(t);}
-function runTurn(){showTurn(st.tp||0);}
+function stepTurn(d){const k=st.prio?(d>0?-1:0):TP_RANK.indexOf(TP[st.tp]);showTurn(TP.indexOf(TP_RANK[(k+d+TP.length)%TP.length]));}
+function runTurn(){showPriority(0);}
 document.addEventListener("keydown",e=>{if(st.mode!=="turn"||/INPUT|SELECT|TEXTAREA/.test((e.target.tagName||"")))return;
-  if(e.key==="ArrowRight"){e.preventDefault();showTurn((st.tp+1)%TP.length);} if(e.key==="ArrowLeft"){e.preventDefault();showTurn((st.tp+TP.length-1)%TP.length);}});
+  if(e.key==="ArrowRight"){e.preventDefault();stepTurn(1);} if(e.key==="ArrowLeft"){e.preventDefault();stepTurn(-1);} if(e.key==="Escape"&&!st.prio){e.preventDefault();showPriority(0);}});
 
 // ---------- insights ----------
 const missing=AG.filter(a=>!a.pillars).map(a=>a.id);
