@@ -68,7 +68,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-o
 .zoom{display:flex;gap:4px}
 .zoom button{width:32px;height:32px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;cursor:pointer;font:600 16px/1 var(--body)}
 .zoom button.wide{width:auto;padding:0 10px;font-size:13px}
-svg#wheel{display:block;width:100%;height:auto;aspect-ratio:1/1;max-height:88vh;touch-action:none;cursor:grab}
+svg#wheel{display:block;width:100%;height:auto;aspect-ratio:1/1;max-height:88vh;touch-action:pan-y;cursor:grab}
 svg#wheel.wide{aspect-ratio:2830/1840}
 svg#wheel:active{cursor:grabbing}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 20px;min-width:0;position:sticky;top:max(12px,env(safe-area-inset-top,0px));max-height:calc(100vh - 24px);overflow:auto}
@@ -257,42 +257,105 @@ select{font:500 14px/1.2 var(--body);padding:9px 10px;border-radius:10px;border:
 .tdata{margin:0;padding-left:18px;color:var(--muted);font-size:13.5px}
 .tdata li{margin-bottom:6px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+/* one screen: slim header, then side column + map (+ details) filling the rest */
+.about summary{cursor:pointer;font:600 14px/1 var(--body);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 14px;list-style:none;white-space:nowrap;width:max-content}
+.about summary::-webkit-details-marker{display:none}
+.about summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.top2{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:space-between}
+.top2 h1{font-size:clamp(24px,2.3vw,32px);margin:0}
+.top2 .by{font-size:13.5px;color:var(--muted)}.top2 .by b{color:var(--ink)}
+.top2 .ttl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}
+#aboutbox{display:grid;gap:10px;max-width:1100px;padding:4px 0 8px}#aboutbox[hidden]{display:none}
+#aboutbox .lede{font-size:16px;margin:0}
+.first{display:grid;gap:12px}
+.stage{display:grid;grid-template-columns:300px minmax(0,1fr);overflow:hidden}
+.side{border-right:1px solid var(--line);padding:12px 14px;overflow:auto;display:flex;flex-direction:column;gap:14px;min-width:0}
+.side .modes{display:grid;grid-template-columns:1fr 1fr;border-radius:20px;padding:4px;gap:2px}
+.side .modes button{font-size:13.5px;padding:10px 9px;flex:1 1 auto;justify-content:center;white-space:nowrap}
+.side .modebar{padding:0;border:0;gap:12px}
+.side .legend{padding:12px 0 0;border:0;border-top:1px solid var(--line);flex-direction:column;align-items:stretch;gap:12px}
+.side .legend .grp{gap:3px 12px}.side .legend .grp>span:first-child{flex-basis:100%;color:var(--ink);font-weight:600}
+.side .hint{font-size:13px}
+.view{position:relative;min-width:0;min-height:0}
+.top2 .zoom{align-items:center;flex-wrap:wrap}.top2 .zoom .chip{width:auto;height:32px;white-space:nowrap;padding:0 13px;font-weight:600;border-radius:8px;margin-left:6px}
+.side .ask{padding:0;gap:12px}.side .askq{font-size:21px;display:grid;gap:8px}
+.askq select,.pask select{width:100%;font:600 15px/1.2 var(--body);padding:10px 10px;border:2px solid var(--ink);cursor:pointer;min-width:0}
+.pask{display:grid;gap:8px;font:700 22px/1.15 var(--display);margin:6px 0 14px}
+.side .asks{grid-template-columns:minmax(0,1fr);gap:9px;font-size:13px;line-height:1.35}
+.side .chip{padding:7px 10px;font-size:12.5px}
+.ctab tr[data-offp]{cursor:pointer}.ctab tr[data-offp]:hover td{background:var(--soft)}
+.ag .lab{font-size:23px}.ag .idt{font-size:19px}.bandt{font-size:14px;letter-spacing:.04em}
+.soff .ag .idt{font-size:21px}.soff .ag .idt.w{font-size:15.5px}
+svg#wheel,svg#wheel.wide{aspect-ratio:auto;max-height:none;width:100%;height:100%;position:absolute;inset:0}
+.xcard .k{font-size:19px}.xcard .h{font-size:35px;margin:3px 0 5px}.xcard .d{font-size:26px;line-height:1.3}
+.tcard{zoom:1.3}
+.pidx.tcard{padding:20px 26px 18px}.pidx .h{margin:2px 0 8px;font-size:42px}.pidx .ptier{padding:12px 0 14px}.pidx .ptier .tl{margin:0 0 10px}.pidx .ptier .tb{font-size:26px;padding:7px 16px}
+.pidx .ptile{min-height:88px;padding:9px 14px}.pidx .ptile .pt{font-size:25px}.pidx .pgrid{gap:10px}.pidx .foot{margin:0;padding-top:10px;font-size:20px}.pidx .foot p{margin:0}
+@media (min-width:1021px){
+ body{padding-block:12px 40px}
+ .first{height:calc(100vh - 24px);height:calc(100dvh - 24px);min-height:560px;grid-template-rows:auto minmax(0,1fr)}
+ .first.open{height:auto}.first.open .layout{height:80vh}
+ .layout{min-height:0;gap:12px;align-items:stretch;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:minmax(0,1fr)}
+ .stage,.panel{height:100%;min-height:0}.panel{position:static;max-height:none}
+}
+@media (max-width:1020px){.stage{grid-template-columns:minmax(0,1fr)}.side{border-right:0;border-bottom:1px solid var(--line)}
+ .view{height:min(100vw,86vh)}.view.wide{height:62vw}.side .asks{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}}
+.looplbl{font-size:13.5px}.tok .nm{font-size:14.5px}
+.side .modebar>.hint:not(label){flex-basis:100%;margin:0!important}.side .modebar label.hint{flex-basis:100%;font:700 21px/1.2 var(--display);color:var(--ink)}
+.side .modebar{align-content:start}.side .modebar select{flex:1 1 160px;min-width:0;border:2px solid var(--ink);font-weight:600}
+.xcard{padding:14px 26px}
+.layout,.layout.solo{grid-template-columns:minmax(0,1fr)}
+.stage{grid-template-columns:330px minmax(0,1fr)}
+#controls{display:flex;flex-direction:column;gap:14px}
+.side .panel{display:none;position:static;height:auto;max-height:none;min-height:0;overflow:visible;background:none;border:0;border-radius:0;padding:0;box-shadow:none}
+.side .panel h2{font-size:24px;line-height:1.15}.side .panel p,.side .panel .conn .nm{font-size:14.5px}.side .panel .conn .rt,.side .panel .src{font-size:13px}
+.back{display:none;align-self:flex-start}.more{align-self:stretch;font-size:14px}.more[hidden]{display:none}
+.layout:not(.solo) .side .panel{display:block}.layout:not(.solo) .back{display:inline-flex}.layout:not(.solo) #controls{display:none}
+@media (max-width:1020px){.stage{grid-template-columns:minmax(0,1fr)}.view.wide{height:min(100vw,86vh)}
+ body:not([data-mode=explore]) .layout:not(.solo) #controls{display:flex}body:not([data-mode=explore]) .back,body:not([data-mode=explore]) .more{display:none!important}}
 </style>
 
 <div class="wrap">
-  <header class="top" style="align-items:flex-start">
-    <div>
-      <div class="author">Tanaya Deo</div>
-      <div class="eyebrow">SBIZ 750 · Ecosystem map · Prof. Tom Hardy · Fall 2026</div>
-      <h1>The Vicious Cycle of Hunger</h1>
+  <div class="first" id="first">
+  <header>
+    <div class="top2">
+      <div class="ttl"><h1>The Vicious Cycle of Hunger</h1><span class="by"><b>Tanaya Deo</b> · SBIZ 750, Prof. Tom Hardy, Fall 2026</span></div>
+        <div class="zoom">
+          <button id="z-in" aria-label="Zoom in">+</button>
+          <button id="z-out" aria-label="Zoom out">−</button>
+          <button id="z-reset" class="wide">Reset view</button>
+          <button class="chip" id="aboutbtn" aria-expanded="false" aria-controls="aboutbox">About this map</button>
+        </div>
+    </div>
+    <div id="aboutbox" hidden>
       <p class="lede">Hunger isn't caused by one thing, so this map shows the forces behind it and how they push on each other. At the centre is the UN's Sustainable Development Goal 2, Zero Hunger. Around it sit four other UN goals most closely tied to it: No Poverty and Clean Water decide how much hunger there is, and Good Health and Responsible Consumption feel its effects. Each goal holds five "agents", the forces and institutions my research found shaping hunger, such as armed conflict, food prices and school meals. The small coloured grid beside each agent shows how it affects every other one, from red (−2, makes hunger worse) to dark teal (+3, the two improve together).</p>
       <p class="lede"><b style="color:var(--ink)">What I found:</b> five agents (armed conflict, extreme weather, food prices, fragile governments and unsafe water) keep making each other worse, so hunger keeps coming back even after help arrives. The tabs on the map walk through it. <b style="color:var(--ink)">Vicious cycle</b> shows how those five feed each other. <b style="color:var(--ink)">Shock</b> follows a single drought as it spreads through the whole system. <b style="color:var(--ink)">Turning points</b> proposes twelve practical responses, from solar cold rooms in food markets to drought insurance for farmers, each with the research showing where it has already worked.</p>
       <div class="stats"><div><b>5</b><span>SDGs</span></div><div><b>25</b><span>agents</span></div><div><b>121</b><span>interactions</span></div><div><b>94</b><span>make hunger worse</span></div></div>
     </div>
   </header>
-
   <div class="layout solo" id="layout">
     <section class="stage" aria-label="Ecosystem wheel">
-      <div class="tools">
+      <div class="side">
         <nav class="modes" aria-label="Map mode">
-          <button id="m-explore" data-mode="explore" aria-pressed="true"><span class="n">1</span>Explore</button>
-          <button id="m-loop" data-mode="loop" aria-pressed="false"><span class="n">2</span>Vicious cycle</button>
-          <button id="m-shock" data-mode="shock" aria-pressed="false"><span class="n">3</span>Shock</button>
-          <button id="m-turn" data-mode="turn" aria-pressed="false"><span class="n">4</span>Turning points</button>
+          <button id="m-explore" data-mode="explore" aria-pressed="true">Explore</button>
+          <button id="m-loop" data-mode="loop" aria-pressed="false">Vicious cycle</button>
+          <button id="m-shock" data-mode="shock" aria-pressed="false">Shock</button>
+          <button id="m-turn" data-mode="turn" aria-pressed="false">Turning points</button>
         </nav>
-        <span class="hint" id="hint">Hover an agent or a grid cell. Click to read the research. Scroll or use the buttons to zoom.</span>
-        <div class="zoom">
-          <button id="z-in" aria-label="Zoom in">+</button>
-          <button id="z-out" aria-label="Zoom out">−</button>
-          <button id="z-reset" class="wide">Reset view</button>
-          <button id="p-toggle" class="wide" aria-expanded="false" aria-controls="panel">Show details</button>
+        <div id="controls">
+        <span class="hint" id="hint">Hover an agent or a grid cell. Click to read the research. Click a goal's coloured band to zoom in.</span>
+        <div class="modebar" id="modebar"></div>
+        <div class="legend" id="legend"></div>
+          <button class="btn more" id="morebtn"></button>
         </div>
+        <button class="chip back" id="backbtn">‹ Back</button>
+        <div class="panel" id="panel" aria-live="polite"></div>
       </div>
-      <div class="legend" id="legend"></div>
-      <div class="modebar" id="modebar"></div>
-      <svg id="wheel" viewBox="-830 -830 1660 1660" role="img" aria-label="Radial ecosystem map of SDG 02 and four connected SDGs"></svg>
+      <div class="view" id="view">
+        <svg id="wheel" viewBox="-775 -775 1550 1550" role="img" aria-label="Radial ecosystem map of SDG 02 and four connected SDGs"></svg>
+      </div>
     </section>
-    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
   </div>
 
   <section class="insights">
@@ -396,8 +459,9 @@ const SECT=72, PAD=2.8;
 const order = {"02":["A3","A1","A6","A2","A4"],"01":["A12","A8","A9","A10","A7"],"06":["A17","A13","A14","A15","A18"],"03":["A22","A20","A19","A21","A23"],"12":["A28","A27","A31","A32","A33"]};
 SDG_ORDER.forEach(s=>{const c=SDG[s].center, s0=c-SECT/2+PAD, w=(SECT-2*PAD)/5; SDG[s].a0=s0; SDG[s].a1=s0+w*5;
   order[s].forEach((id,k)=>{const a=A[id]; a.a0=s0+k*w+0.35; a.a1=s0+(k+1)*w-0.35; a.ang=(a.a0+a.a1)/2; a.col=k;});});
+function lines2(t){if(t.length<=15)return [t];const w=t.split(" ");let best=[t],m=99;for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(" "),b=w.slice(i).join(" "),x=Math.max(a.length,b.length);if(x<m){m=x;best=[a,b];}}return best;}
 const rad=d=>d*Math.PI/180;
-function labR(a){const t=document.querySelector("#ag-"+a.id+" .lab");let L=130;try{L=t.getComputedTextLength()||L;}catch(e){}return R_LAB+L+18;}
+function labR(a){const t=document.querySelector("#ag-"+a.id+" .lab");let L=130;try{L=Math.max(...[...t.children].map(x=>x.getComputedTextLength()))||L;}catch(e){}return R_LAB+L+18;}
 const P=(r,deg)=>[r*Math.cos(rad(deg)), r*Math.sin(rad(deg))];
 const arcD=(r0,r1,a0,a1,cr=3)=>d3.arc().innerRadius(r0).outerRadius(r1).startAngle(rad(a0+90)).endAngle(rad(a1+90)).cornerRadius(cr)();
 const TGT={A2:[-122,-8],A1:[122,-8],A3:[0,-126],A10:[-82,120],A23:[82,120]};
@@ -418,7 +482,7 @@ const defs=svg.append("defs");
 defs.append("marker").attr("id","arr").attr("viewBox","0 0 10 10").attr("refX",9).attr("refY",5).attr("markerWidth",5.5).attr("markerHeight",5.5).attr("orient","auto-start-reverse")
   .append("path").attr("d","M0,0L10,5L0,10z").attr("class","arrowhead");
 const vp=svg.append("g").attr("id","vp");
-const zoom=d3.zoom().scaleExtent([1,7]).on("zoom",e=>vp.attr("transform",e.transform));
+const zoom=d3.zoom().filter(e=>e.type==="wheel"?(e.ctrlKey||e.metaKey):!e.button).scaleExtent([1,7]).on("zoom",e=>vp.attr("transform",e.transform));
 svg.call(zoom).on("dblclick.zoom",null);
 d3.select("#z-in").on("click",()=>svg.transition().duration(300).call(zoom.scaleBy,1.5));
 d3.select("#z-out").on("click",()=>svg.transition().duration(300).call(zoom.scaleBy,1/1.5));
@@ -474,7 +538,7 @@ ags.each(function(a){const g=d3.select(this), w=(a.a1-a.a0);
     g.append("path").datum(cd).attr("class","cell"+(l?"":" empty")).attr("d",arcD(r0,r1,c0,c1,1.5)).attr("fill",l?LV[l.s].col:null);
   });});
   const p=P(R_LAB,a.ang); let rot=a.ang, anchor="start"; const nr=((a.ang%360)+360)%360; if(nr>90&&nr<270){rot=a.ang+180;anchor="end";}
-  g.append("text").attr("class","lab").attr("text-anchor",anchor).attr("dominant-baseline","middle").attr("transform",`translate(${p[0]},${p[1]}) rotate(${rot})`).text(a.short);
+  g.append("text").attr("class","lab").attr("text-anchor",anchor).attr("dominant-baseline","middle").attr("transform",`translate(${p[0]},${p[1]}) rotate(${rot})`).each(function(){const t=d3.select(this),L=lines2(a.short);L.forEach((x,k)=>t.append("tspan").attr("x",0).attr("dy",k?24:(L.length>1?-12:0)).text(x));});
 });
 const cells=gAg.selectAll("path.cell");
 cells.on("mouseenter",(e,d)=>{e.stopPropagation(); if(!d.l){tip(e,`<b>${A[d.row].short} · ${A[d.col].short}</b><span class="m">No interaction in the matrix.</span>`);return;}
@@ -485,7 +549,7 @@ ags.on("mouseenter",(e,a)=>{hoverAgent(a.id,true);const R=st.mode==="shock"&&st.
    .on("mousemove",moveTip)
    .on("mouseleave",(e,a)=>{hoverAgent(a.id,false);hideTip();})
    .on("click",(e,a)=>{e.stopPropagation(); agentClick(a.id);});
-svg.on("click",()=>{if(st.mode==="explore"){clearSel();showDefault();}});
+svg.on("click",()=>{if(st.mode==="explore"){clearSel();showDefault();setPanel(false);}});
 
 function agentTip(a){const lv=LEVELS.filter(v=>a.lv[v]).map(v=>`<span class="lv${LV[v].dk?" dk":""}" style="background:${LV[v].col};margin:0 4px 0 0">${v>0?"+":"−"}${Math.abs(v)} ×${a.lv[v]}</span>`).join("");
   return `<b>${a.id} ${a.name}</b><span class="m">SDG ${a.sdg} · rank +${a.rank} · ${a.cat}</span><br>${a.find}<div style="margin:6px 0 2px;display:flex;gap:4px;align-items:center;flex-wrap:wrap">${STEEP.map(f=>a.steep.includes(f)?`<span class="lbadge" style="background:${STEEP_COL[f]};${f===a.lead?"outline:2px solid #fff":"opacity:.8"}">${f}</span>`:"").join("")}<span class="m" style="margin-left:4px">lead: ${STEEP_NAME[a.lead]}</span></div><br><div style="margin-top:5px">${lv}</div>`;}
@@ -494,7 +558,7 @@ function agentTip(a){const lv=LEVELS.filter(v=>a.lv[v]).map(v=>`<span class="lv$
 gDisc.append("circle").attr("class","disc").attr("r",R_DISC);
 gCore.append("text").attr("y",-196).attr("text-anchor","middle").attr("class","t-muted corecap").attr("font-size",12.5).attr("font-weight",700).attr("letter-spacing","0.14em").text("THE VICIOUS CYCLE");
 gCore.append("text").attr("y",-178).attr("text-anchor","middle").attr("class","t-muted corecap").attr("font-size",11.5).text("at the core of SDG 02");
-const coreCap=gCore.append("text").attr("y",184).attr("text-anchor","middle").attr("class","t-muted corecap").attr("font-size",12);
+const coreCap=gCore.append("text").attr("y",190).attr("text-anchor","middle").attr("class","t-muted corecap").attr("font-size",12);
 coreCap.append("tspan").attr("x",0).text("Conflict breaks states and water systems;");
 coreCap.append("tspan").attr("x",0).attr("dy",15).text("floods spread disease; fragile states");
 coreCap.append("tspan").attr("x",0).attr("dy",15).text("can’t absorb the next shock.");
@@ -564,9 +628,14 @@ function zoomSector(s){const d=SDG[s];const pts=[];for(let a=d.a0;a<=d.a1;a+=6){
   svg.transition().duration(650).call(zoom.transform,d3.zoomIdentity.scale(k).translate(-cx,-cy));}
 
 // ---------- optional side panel ----------
-function setPanel(open){document.getElementById("layout").classList.toggle("solo",!open);const b=document.getElementById("p-toggle");
-  b.textContent=open?"Hide details":"Show details";b.setAttribute("aria-expanded",open);b.classList.toggle("on",open);}
-document.getElementById("p-toggle").onclick=()=>setPanel(document.getElementById("layout").classList.contains("solo"));
+// Details open inside the left column, in place of the controls and legend. "Back" returns to them.
+const phone=()=>innerWidth<=1020;
+function setPanel(open){document.getElementById("layout").classList.toggle("solo",!open);document.querySelector(".side").scrollTop=0;}
+function closeDetails(){const z=st.mode==="explore";setPanel(false);if(z){clearSel();showDefault();svg.transition().duration(450).call(zoom.transform,d3.zoomIdentity);}}
+document.getElementById("backbtn").onclick=closeDetails;
+document.getElementById("morebtn").onclick=()=>{if(st.mode==="explore")showDefault();setPanel(true);};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&st.mode==="explore")closeDetails();});
+document.getElementById("aboutbtn").onclick=function(){const b=document.getElementById("aboutbox"),o=b.hidden;b.hidden=!o;this.setAttribute("aria-expanded",o);this.setAttribute("aria-pressed",o);document.getElementById("first").classList.toggle("open",o);};
 // ---------- panel helpers ----------
 const panel=document.getElementById("panel");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -636,7 +705,7 @@ function renderLegend(){const L=document.getElementById("legend");
   h+=`<div class="grp"><span>Lead STEEP</span>${STEEP.map(f=>`<span class="it"><span class="lbadge" style="background:${STEEP_COL[f]}">${f}</span>${STEEP_NAME[f]}</span>`).join("")}</div>`;
   if(st.mode==="shock") h+=`<div class="grp"><span>Shock waves</span><span class="it"><span class="sw" style="background:var(--heat0)"></span>Origin</span><span class="it"><span class="sw" style="background:var(--heat1)"></span>First wave</span><span class="it"><span class="sw" style="background:var(--heat2)"></span>Second wave</span><span class="it"><span class="sw" style="background:var(--heat3)"></span>Third wave</span><span class="it"><span class="sw" style="background:var(--soft);outline:1px solid var(--line)"></span>Not reached</span></div>`;
   else if(st.mode==="turn") h+=`<div class="grp"><span>Turning points</span><span class="it"><span class="sw" style="background:${TPC.pos}"></span>Build on a link that helps</span><span class="it"><span class="sw" style="background:${TPC.neg}"></span>Turn around a link that hurts</span></div>`+(st.prio?`<div class="grp"><span>Priority to SDG 02</span><span class="it"><span class="prio-badge">+3</span>High</span><span class="it"><span class="prio-badge" style="opacity:.6">+2</span>Medium</span><span class="it"><span class="prio-badge" style="opacity:.35">+1</span>Lower</span></div>`:"");
-  else h+=`<div class="grp"><span>Agent rank</span><span class="it">segment height +1 / +2 / +3</span><span>Pillars</span><span class="it">◆ So Ec En</span></div>`;
+  else h+=`<div class="grp"><span>Agent rank</span><span class="it">Taller block = more important in its goal</span></div><div class="grp"><span>Sustainability pillars</span><span class="it">◆ covered ◇ missing, in this order: Social, Economic, Environmental</span></div>`;
   L.innerHTML=h;
   L.querySelectorAll("[data-lvl]").forEach(b=>{b.onmouseenter=()=>{if(st.mode==="explore")focusLevel(+b.dataset.lvl)};b.onfocus=b.onmouseenter;b.onmouseleave=()=>{if(st.mode==="explore")restoreFocus()};b.onblur=b.onmouseleave;
     b.onclick=()=>{if(st.mode!=="explore")setMode("explore");const v=+b.dataset.lvl;const ids=new Set();LINKS.forEach(l=>{if(l.s===v){ids.add(l.a);ids.add(l.b);}});keepFocus([...ids],d=>d.l&&d.l.s===v);};});}
@@ -645,8 +714,8 @@ function renderLegend(){const L=document.getElementById("legend");
 d3.selectAll(".modes button").on("click",function(){setMode(this.dataset.mode);});
 function clearTimers(){st.timers.forEach(t=>clearTimeout(t));st.timers=[];if(st.shock.timer){clearInterval(st.shock.timer);st.shock.timer=null;}}
 function setViewBox(wide,animate){
-  const vb=wide?[-920,-920,2830,1840]:[-830,-830,1660,1660];
-  svg.classed("wide",wide);
+  const vb=wide?[-835,-915,CARD.x+CARD.w+15+835,1830]:[-775,-775,1550,1550];
+  svg.classed("wide",wide); document.getElementById("view").classList.toggle("wide",wide);
   svg.interrupt(); svg.call(zoom.transform,d3.zoomIdentity);
   if(animate&&!matchMedia("(prefers-reduced-motion: reduce)").matches){svg.transition().duration(700).attr("viewBox",vb.join(" "));}
   else svg.attr("viewBox",vb.join(" "));}
@@ -654,7 +723,7 @@ function resetPaint(){ags.style("opacity",null); ags.select(".segp").style("fill
   ags.select(".idt").attr("fill",a=>SDG[a.sdg].dk?"#1b1a14":"#fff"); tokColour(null); sdgPressure(null);}
 function setMode(m){
   clearTimers();
-  const was=st.mode; st.mode=m; d3.selectAll(".modes button").attr("aria-pressed",function(){return this.dataset.mode===m});
+  const was=st.mode; st.mode=m; document.body.dataset.mode=m; d3.selectAll(".modes button").attr("aria-pressed",function(){return this.dataset.mode===m});
   clearSel(); hideTip();
   gShock.selectAll("*").remove(); gStory.selectAll("*").remove();
   resetPaint();
@@ -662,8 +731,9 @@ function setMode(m){
   loopEls.forEach(e=>{e.vis.style("opacity",null);});
   gLinks.interrupt().style("opacity",null); gCore.selectAll(".corecap").interrupt().style("opacity",null);
   gSDG.attr("display",null); gCore.attr("display","none"); EXP=null;
-  const wide=m!=="explore"; setViewBox(wide,(was==="explore")!==(m==="explore"));
-  document.getElementById("hint").textContent={explore:"Hover an agent or a grid cell. Click to read the research. Scroll or use the buttons to zoom.",loop:"The vicious cycle moves to the centre and explodes out to the right. Click a card or a step to walk through it.",shock:"Click any agent on the wheel to start a shock there. Its story explodes out to the right.",turn:"Start with the priority index. Click a turning point to read it, or +3, +2 or +1 to focus that group. ← → steps through them in priority order, and Esc goes back."}[m];
+  setPanel(phone()&&m!=="explore"); const wide=m!=="explore"&&!phone(); gStory.attr("display",wide?null:"none"); CARD.w=m==="turn"?1090:880; setViewBox(wide,false);
+  {const MORE={explore:"How to read this map",loop:"Read how the cycle works",shock:"See every step"},mb=document.getElementById("morebtn");mb.textContent=MORE[m]||"";mb.hidden=!MORE[m];}
+  document.getElementById("hint").textContent={explore:"Hover an agent or a grid cell. Click to read the research. Click a goal's coloured band to zoom in.",loop:"Five agents keep each other going. Click a card or a step to walk through it.",shock:"Pick where the shock starts, or click any agent on the wheel.",turn:"Click a turning point to read it. ← → steps through them, Esc goes back."}[m];
   renderLegend(); document.getElementById("modebar").innerHTML="";
   if(m==="explore") showDefault();
   if(m==="loop") runLoop();
@@ -673,20 +743,20 @@ function setMode(m){
 }
 
 // ---- explode: lines leave agents on the wheel and run out to cards on the right ----
-const CARD={x:1010,w:880,h:238,gap:22};
+const CARD={x:905,w:880,h:238,gap:28};
 let EXP=null;
 function explode(items,opts){opts=opts||{};
   gStory.selectAll("*").remove();
   const n=items.length,total=n*CARD.h+(n-1)*CARD.gap,y0=-total/2;
   const G=items.map((s,i)=>{const a=A[s.id];const y=y0+i*(CARD.h+CARD.gap)+CARD.h/2;
-    const lr=labR(a), R=Math.max(800+i*22,lr+26), p0=P(lr,a.ang), p1=P(R,a.ang);
+    const lr=labR(a), R=Math.max(765+i*13,lr+26), p0=P(lr,a.ang), p1=P(R,a.ang);
     const th=Math.asin(Math.max(-0.98,Math.min(0.98,y/R)))*180/Math.PI, end=P(R,th);
     let d=th-a.ang; while(d>180)d-=360; while(d<-180)d+=360;
     return {s,i,p0,y,top:y0+i*(CARD.h+CARD.gap),col:s.col||SDG[a.sdg].col,path:`M${p0[0]},${p0[1]}L${p1[0]},${p1[1]}A${R},${R} 0 0 ${d>0?1:0} ${end[0]},${end[1]}L${CARD.x},${y}`};});
   const lines=gStory.selectAll("path.exl").data(G).join("path").attr("class","exl").attr("d",g=>g.path).style("stroke",g=>g.col);
   const dots=gStory.selectAll("circle.exdot").data(G).join("circle").attr("class","exdot").attr("cx",g=>g.p0[0]).attr("cy",g=>g.p0[1]).attr("r",9).style("fill",g=>g.col);
   const fo=gStory.selectAll("foreignObject").data(G).join("foreignObject").attr("x",CARD.x).attr("y",g=>g.top).attr("width",CARD.w).attr("height",CARD.h);
-  fo.append("xhtml:div").attr("class","xcard").style("border-color",g=>g.col).html(g=>`<div class="k">${g.s.k}</div><div class="h">${g.s.h}</div><div class="d">${g.s.d}</div>`);
+  fo.append("xhtml:div").attr("class","xcard").style("zoom",1.24).style("border-color",g=>g.col).html(g=>`<div class="k">${g.s.k}</div><div class="h">${g.s.h}</div><div class="d">${g.s.d}</div>`);
   if(opts.onClick) fo.style("cursor","pointer").on("click",(e,g)=>{e.stopPropagation();opts.onClick(g.i);});
   lines.attr("opacity",0); dots.attr("opacity",0); fo.style("opacity",0);
   EXP={lines,dots,fo,shown:new Set()};
@@ -739,7 +809,7 @@ function storyStep(i){st.story=i;const s=STORY[i];
   document.querySelectorAll("[data-st]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.st===i?"true":"false"));}
 function showLoopPanel(){
   const touch=AG.filter(a=>!LOOP.includes(a.id)&&a.loopLinks>0).length;
-  panel.innerHTML=`<div class="eyebrow">2 · The vicious cycle</div><h2>Five agents keep pulling the system back into hunger</h2>
+  panel.innerHTML=`<div class="eyebrow">The vicious cycle</div><h2>Five agents keep pulling the system back into hunger</h2>
   <p>Armed conflict and Weather extremes are the engine: each makes the other worse. Food prices, Fragile states and Unsafe WASH each close a smaller loop with both of them, so a single shock comes back around.</p>
   <h3>Why it matters</h3>
   <div class="stat"><b>${touch} of 20</b><span>other agents link straight into the cycle. Only A12 Gender poverty gap and A21 Health costs don't.</span>
@@ -785,8 +855,8 @@ const clip=(t,n)=>{t=String(t);if(t.length<=n)return t;const c=t.slice(0,n);retu
 // ---- Shock ----
 function showShockPanel(){
   const opts=SDG_ORDER.map(s=>`<optgroup label="SDG ${s} ${SDG[s].name}">${AG.filter(a=>a.sdg===s).sort((x,y)=>x.pri-y.pri).map(a=>`<option value="${a.id}">${a.id} ${a.short}</option>`).join("")}</optgroup>`).join("");
-  panel.innerHTML=`<div class="eyebrow">3 · Shock</div><h2>Send a shock through the system</h2>
-  <p>Pick where a shock starts above, or click any agent on the wheel. It travels along the harmful links one step at a time, and the story of what it does explodes out to the right.</p>
+  panel.innerHTML=`<div class="eyebrow">Shock</div><h2>Send a shock through the system</h2>
+  <p>Pick where a shock starts on the left, or click any agent on the wheel. It travels along the harmful links one step at a time, and the cards beside the wheel tell the story of what it does.</p>
   <h3>What the colours mean</h3>
   <ul class="conn">
    <li><div><span class="sw" style="background:var(--heat0)"></span><span class="nm">Origin</span><span class="rt">Where the shock starts.</span></div></li>
@@ -795,7 +865,7 @@ function showShockPanel(){
    <li><div><span class="sw" style="background:var(--heat3)"></span><span class="nm">Third wave</span><span class="rt">Hit through two other agents, in step 3.</span></div></li>
    <li><div><span class="sw" style="background:var(--soft);outline:1px solid var(--line)"></span><span class="nm">Grey</span><span class="rt">Not reached yet.</span></div></li>
   </ul>
-  <p class="src">The cards on the right and the step buttons above use the same colours. Pressure (0 to 100) says how hard an agent is hit; hover any agent to see it.</p>
+  <p class="src">The cards beside the wheel and the step buttons on the left use the same colours. Pressure (0 to 100) says how hard an agent is hit; hover any agent to see it.</p>
   <h3>Step by step</h3><div class="steps" id="sh-steps"></div>
   <div id="sh-story"></div>
   <p class="note">How it works: the shock starts at 100 pressure. A −2 link passes on 70% of an agent's pressure and a −1 link 35%; positive links don't pass it on. Each agent keeps the strongest pressure that reaches it. Harmful links carry pressure both ways because the matrix doesn't record direction for every effect. It's a way to compare shocks, not a forecast.</p>`;
@@ -964,8 +1034,10 @@ TP.forEach((t,i)=>TP.forEach((u,j)=>{if(j<=i)return;const sh=t.set.filter(id=>u.
 TP.forEach(t=>t.with.sort((x,y)=>y.sh.length-x.sh.length));
 const PRIO_TXT={3:"Highest priority to SDG 02",2:"Medium priority to SDG 02",1:"Lower priority to SDG 02"};
 const fmt=v=>Number.isInteger(v)?String(v):v.toFixed(1);
-const withTxt=t=>t.with.length?t.with.map(w=>`${w.t.n}. ${w.t.chip}`).join(", "):"none (shares fewer than two agents with any other)";
+const withTxt=t=>t.with.length?t.with.map(w=>w.t.chip).join(", "):"none (shares fewer than two agents with any other)";
 
+// size a tall card to the map: as large as fits, never past the edges
+function fitCard(div){let z=1.3,h=0;const H=()=>(div.node().getBoundingClientRect().height/(svg.node().getScreenCTM()||{a:1}).a)||1400;for(let i=0;i<8;i++){div.style("zoom",z);h=H();if(h<=1790)break;z=Math.max(.8,z*Math.min(.97,Math.sqrt(1790/h)));}return [Math.min(1800,h),z];}
 const TIER_N={3:"High",2:"Medium",1:"Lower"};
 const lc=x=>/^.[A-Z]/.test(x)?x:x.charAt(0).toLowerCase()+x.slice(1);
 const andList=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
@@ -986,15 +1058,15 @@ function showPriority(p,quiet){st.prio=true;st.tier=p||0;clearTimers();hideTip()
   gStory.selectAll("*").remove();
   const gl=gStory.append("g");
   const fo=gStory.append("foreignObject").attr("x",CARD.x).attr("width",CARD.w).attr("y",-900).attr("height",1800);
-  const tile=t=>`<button class="ptile" data-i="${TP.indexOf(t)}" style="--c:${t.col}" aria-label="${t.n}. ${esc(t.chip)}, priority +${t.prio}"><span class="pn">${t.n}</span><span class="pt">${esc(t.chip)}</span><span class="pm">${esc(t.title)}</span></button>`;
+  const tile=t=>`<button class="ptile" data-i="${TP.indexOf(t)}" style="--c:${t.col}" aria-label="${esc(t.chip)}, priority +${t.prio}"><span class="pn" aria-hidden="true">${t.pos?"+":"↻"}</span><span class="pt">${esc(t.chip)}</span><span class="pm">${esc(t.title)}</span></button>`;
   const div=fo.append("xhtml:div").attr("class","tcard pidx")
-    .html(`<div class="k">Turning points · priority to SDG 02</div><div class="h">Where to break the cycle first</div><div class="sub">Twelve responses, ranked by how much of Zero Hunger each one reaches through the map: the agents it acts on, and the ones it reaches through them. Pick one to read it.</div>${[3,2,1].map(q=>`<div class="ptier${st.tier&&st.tier!==q?" dim":""}" data-p="${q}"><button class="tl" data-tier="${q}" aria-pressed="${st.tier===q}"><span class="tb">+${q}</span><span class="tln">${TIER_N[q]} priority</span></button><div class="pgrid">${TP_RANK.filter(t=>t.prio===q).map(tile).join("")}</div></div>`).join("")}<div class="foot"><p><span class="kd" style="background:${TPC.pos}"></span>Builds on a link that already helps. <span class="kd" style="background:${TPC.neg}"></span>Turns around a link that hurts.</p><p>Point at one to see the agents it acts on. The cards that stay lit work with it, because they act on some of the same agents.</p></div>`);
-  const hgt=Math.min(1800,div.node().offsetHeight||1400), top=-hgt/2; fo.attr("y",top).attr("height",hgt+4);
+    .html(`<div class="k">Turning points · priority to SDG 02</div><div class="h">Where to break the cycle first</div>${[3,2,1].map(q=>`<div class="ptier${st.tier&&st.tier!==q?" dim":""}" data-p="${q}"><button class="tl" data-tier="${q}" aria-pressed="${st.tier===q}"><span class="tb">+${q}</span><span class="tln">${TIER_N[q]} priority</span></button><div class="pgrid">${TP_RANK.filter(t=>t.prio===q).map(tile).join("")}</div></div>`).join("")}<div class="foot"><p><span class="kd" style="background:${TPC.pos}"></span>+ Builds on a link that already helps. <span class="kd" style="background:${TPC.neg}"></span>↻ Turns around a link that hurts.</p></div>`);
+  const [hgt,kz]=fitCard(div), top=-hgt/2; fo.attr("y",top).attr("height",hgt+4);
   const reduce=quiet||matchMedia("(prefers-reduced-motion: reduce)").matches;
   const threads=(t,el)=>{gl.selectAll("*").remove();if(!t)return;
-    const yc=top+el.offsetTop+el.offsetHeight/2;
+    const yc=top+(el.offsetTop+el.offsetHeight/2)*kz;
     const ids=t.set.slice().sort((x,y)=>Math.sin(rad(A[x].ang))-Math.sin(rad(A[y].ang)));const n=ids.length,span=Math.min(el.offsetHeight-24,n*12);
-    const G=ids.map((id,k)=>{const a=A[id];const y=yc-span/2+(n>1?k*span/(n-1):span/2);const lr=labR(a),R=Math.max(800+k*14,lr+26),p0=P(lr,a.ang),p1=P(R,a.ang);
+    const G=ids.map((id,k)=>{const a=A[id];const y=yc-span/2+(n>1?k*span/(n-1):span/2);const lr=labR(a),R=Math.max(765+k*9,lr+26),p0=P(lr,a.ang),p1=P(R,a.ang);
       const th=Math.asin(Math.max(-0.98,Math.min(0.98,y/R)))*180/Math.PI,end=P(R,th);let d=th-a.ang;while(d>180)d-=360;while(d<-180)d+=360;
       return {p0,path:`M${p0[0]},${p0[1]}L${p1[0]},${p1[1]}A${R},${R} 0 0 ${d>0?1:0} ${end[0]},${end[1]}L${CARD.x},${y}`};});
     gl.selectAll("path").data(G).join("path").attr("class","exl").attr("d",g=>g.path).style("stroke",t.col).attr("stroke-width",3).attr("opacity",.7);
@@ -1010,13 +1082,13 @@ function showPriority(p,quiet){st.prio=true;st.tier=p||0;clearTimers();hideTip()
   if(!reduce) fo.style("opacity",0).transition().duration(450).style("opacity",1);
   tpChips(); prioPanel();}
 function prioPanel(){const tiers=st.tier?[st.tier]:[3,2,1];
-  panel.innerHTML=`<div class="eyebrow">4 · Turning points · priority</div><h2>${st.tier?`+${st.tier} · ${TIER_N[st.tier]} priority`:"Where to break the cycle first"}</h2>
+  panel.innerHTML=`<div class="eyebrow">Turning points · priority</div><h2>${st.tier?`+${st.tier} · ${TIER_N[st.tier]} priority`:"Where to break the cycle first"}</h2>
   <p>I ranked the twelve turning points by how much of SDG 02 each one reaches through the map. A turning point that acts on a high-priority SDG 02 agent through a strong link counts the most. Agents it reaches one step away, through the other agents it acts on, count at half weight.</p>
   <p class="src">Reach = for each link it acts on, (6 − the SDG 02 agent's priority) × the interaction level, plus half that for SDG 02 agents one step away. The twelve are split into thirds: +3, +2 and +1.</p>
-  ${tiers.map(p=>`<h3>+${p} · ${TIER_N[p]} priority</h3><ul class="conn">${TP_RANK.filter(t=>t.prio===p).map(t=>`<li><button data-tpp="${TP.indexOf(t)}"><span class="sw" style="background:${t.col}"></span><span class="nm">${t.n}. ${esc(t.chip)} <span class="src">· reach ${fmt(t.reach.total)}</span></span><span class="rt">${esc(t.title)}</span></button></li>`).join("")}</ul>`).join("")}
+  ${tiers.map(p=>`<h3>+${p} · ${TIER_N[p]} priority</h3><ul class="conn">${TP_RANK.filter(t=>t.prio===p).map(t=>`<li><button data-tpp="${TP.indexOf(t)}"><span class="sw" style="background:${t.col}"></span><span class="nm">${esc(t.chip)} <span class="src">· reach ${fmt(t.reach.total)}</span></span><span class="rt">${esc(t.title)}</span></button></li>`).join("")}</ul>`).join("")}
   <h3>Working together</h3>
   <p class="src">Turning points that act on two or more of the same agents.</p>
-  <ul class="conn">${TP_WITH.slice().sort((x,y)=>y.sh.length-x.sh.length).filter(w=>!st.tier||w.a.prio===st.tier||w.b.prio===st.tier).map(w=>`<li><div><span class="sw" style="background:var(--ink)"></span><span class="nm">${w.a.n}. ${esc(w.a.chip)} + ${w.b.n}. ${esc(w.b.chip)} <span class="src">· ${w.sh.length} shared</span></span><span class="rt">${w.sh.map(id=>esc(A[id].short)).join(", ")}</span></div></li>`).join("")}</ul>`;
+  <ul class="conn">${TP_WITH.slice().sort((x,y)=>y.sh.length-x.sh.length).filter(w=>!st.tier||w.a.prio===st.tier||w.b.prio===st.tier).map(w=>`<li><div><span class="sw" style="background:var(--ink)"></span><span class="nm">${esc(w.a.chip)} + ${esc(w.b.chip)} <span class="src">· ${w.sh.length} shared</span></span><span class="rt">${w.sh.map(id=>esc(A[id].short)).join(", ")}</span></div></li>`).join("")}</ul>`;
   panel.querySelectorAll("[data-tpp]").forEach(b=>b.onclick=()=>showTurn(+b.dataset.tpp));}
 function tpChips(){const cur=st.prio?st.tier:TP[st.tp].prio;
   const mb=document.getElementById("modebar");
@@ -1026,16 +1098,16 @@ function tpOpp(t){return `<div class="opp" style="--c:${t.col}"><div class="ol">
 const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
 function tpSentence(t,cls){return `<p class="${cls}"><b>Implication</b>${esc(t.imp)}</p><p class="${cls}"><b>Response</b>${esc(t.res)}</p><p class="${cls}"><b>Strategic insight</b>${esc(t.ins)}</p>`;}
 function tpPanel(t){
-  panel.innerHTML=`<div class="eyebrow">4 · Turning points</div><h2>${t.n}. ${esc(t.title)}</h2>
+  panel.innerHTML=`<div class="eyebrow">Turning points</div><h2>${esc(t.title)}</h2>
   <div class="tagrow"><span class="pill"><span class="sw" style="background:${t.col}"></span>${t.pos?"Positive · build on it":"Negative · turn it around"}</span></div>
   <p class="src">${esc(t.cat)}</p>
   <div class="tagrow"><span class="pill"><span class="prio-badge">+${t.prio}</span>${PRIO_TXT[t.prio]}</span></div>
-  <p class="src">${esc(reachText(t))}${t.with.length?` Works together with ${esc(andList(t.with.map(w=>w.t.n+". "+w.t.chip)))}.`:""}</p>
+  <p class="src">${esc(reachText(t))}${t.with.length?` Works together with ${esc(andList(t.with.map(w=>w.t.chip)))}.`:""}</p>
   ${tpOpp(t)}
   <h3>The reasoning</h3>${tpSentence(t,"tsent")}
   <h3>The research</h3><ul class="tdata">${t.data.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>
   <h3>Links it acts on</h3><ul class="conn">${t.L.map(l=>`<li><div><span class="sw" style="background:${LV[l.s].col}"></span><span class="nm">${esc(A[l.a].short)} → ${esc(A[l.b].short)}${lvTag(l.s)}</span><span class="rt">${esc(l.txt)}</span></div></li>`).join("")}</ul>
-  <h3>All twelve, by priority</h3><ul class="conn">${TP_RANK.map(x=>`<li><button data-tpp="${TP.indexOf(x)}"><span class="sw" style="background:${x.col}"></span><span class="nm">+${x.prio} · ${x.n}. ${esc(x.chip)}</span><span class="rt">${esc(x.title)}</span></button></li>`).join("")}</ul>
+  <h3>All twelve, by priority</h3><ul class="conn">${TP_RANK.map(x=>`<li><button data-tpp="${TP.indexOf(x)}"><span class="sw" style="background:${x.col}"></span><span class="nm">+${x.prio} · ${esc(x.chip)}</span><span class="rt">${esc(x.title)}</span></button></li>`).join("")}</ul>
   <p class="note">Each turning point answers one implication from my Assignment 8 work: positive implications get a response that builds on them, negative ones a response that improves, reverses or removes them.</p>`;
   panel.querySelectorAll("[data-tpp]").forEach(b=>b.onclick=()=>showTurn(+b.dataset.tpp));}
 function showTurn(i,quiet){if(!st.tab)st.tab="r";st.tp=i;st.prio=false;renderLegend();const t=TP[i];clearTimers();hideTip();
@@ -1044,7 +1116,7 @@ function showTurn(i,quiet){if(!st.tab)st.tab="r";st.tp=i;st.prio=false;renderLeg
   gStory.selectAll("*").remove();
   const fo=gStory.append("foreignObject").attr("x",CARD.x).attr("width",CARD.w).attr("y",-900).attr("height",1800);
   const div=fo.append("xhtml:div").attr("class","tcard").style("border-color",t.col)
-    .html(`<div class="tnav"><button class="tback" aria-label="Back to all priorities">‹ All priorities</button><button class="tprev" aria-label="Previous turning point by priority">‹</button><button class="tnext" aria-label="Next turning point by priority">›</button></div><div class="k">+${t.prio} · ${TIER_N[t.prio]} priority · ${TP_RANK.filter(x=>x.prio===t.prio).indexOf(t)+1} of ${TP_RANK.filter(x=>x.prio===t.prio).length}</div><div class="h">${t.n}. ${esc(t.chip)}</div><div class="sub">Responds to ${t.pos?"a positive":"a negative"} implication: ${esc(t.title.charAt(0).toLowerCase()+t.title.slice(1))}</div><p class="ot" style="border-color:${t.col}">${esc(t.opp)}</p><div class="meta"><div><span class="ml">Measured by</span>${esc(cap(t.meas))}</div><div><span class="ml">Moves the world closer to</span>${esc(cap(t.goal.join(", and ")))}.</div></div><div class="tabwrap"><div class="ttabs" role="tablist"><button role="tab" data-tab="r" aria-selected="${st.tab==="r"}">Reasoning</button><button role="tab" data-tab="s" aria-selected="${st.tab==="s"}">Research</button><button role="tab" data-tab="c" aria-selected="${st.tab==="c"}">Connections</button></div><div class="tpanes"><div class="tpane${st.tab==="r"?" on":""}" role="tabpanel">${tpSentence(t,"ln")}</div><div class="tpane${st.tab==="s"?" on":""}" role="tabpanel"><ul class="rlist">${t.data.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div><div class="tpane${st.tab==="c"?" on":""}" role="tabpanel"><div class="meta"><div><span class="ml">Why it's +${t.prio}</span>${esc(reachText(t))}</div><div><span class="ml">Works together with</span>${t.with.length?t.with.map(w=>`<div class="wrow"><button class="wbtn" data-j="${TP.indexOf(w.t)}" style="--c:${w.t.col}"><span class="pn">${w.t.n}</span>${esc(w.t.chip)}</button><span class="wwhy">Both act on ${esc(nmL(w.sh))}.</span></div>`).join(""):"None. It shares fewer than two agents with any other turning point."}</div></div></div></div></div>`);
+    .html(`<div class="tnav"><button class="tback" aria-label="Back to all priorities">‹ All priorities</button><button class="tprev" aria-label="Previous turning point by priority">‹</button><button class="tnext" aria-label="Next turning point by priority">›</button></div><div class="k">+${t.prio} · ${TIER_N[t.prio]} priority · ${TP_RANK.filter(x=>x.prio===t.prio).indexOf(t)+1} of ${TP_RANK.filter(x=>x.prio===t.prio).length}</div><div class="h">${esc(t.chip)}</div><div class="sub">Responds to ${t.pos?"a positive":"a negative"} implication: ${esc(t.title.charAt(0).toLowerCase()+t.title.slice(1))}</div><p class="ot" style="border-color:${t.col}">${esc(t.opp)}</p><div class="meta"><div><span class="ml">Measured by</span>${esc(cap(t.meas))}</div><div><span class="ml">Moves the world closer to</span>${esc(cap(t.goal.join(", and ")))}.</div></div><div class="tabwrap"><div class="ttabs" role="tablist"><button role="tab" data-tab="r" aria-selected="${st.tab==="r"}">Reasoning</button><button role="tab" data-tab="s" aria-selected="${st.tab==="s"}">Research</button><button role="tab" data-tab="c" aria-selected="${st.tab==="c"}">Connections</button></div><div class="tpanes"><div class="tpane${st.tab==="r"?" on":""}" role="tabpanel">${tpSentence(t,"ln")}</div><div class="tpane${st.tab==="s"?" on":""}" role="tabpanel"><ul class="rlist">${t.data.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div><div class="tpane${st.tab==="c"?" on":""}" role="tabpanel"><div class="meta"><div><span class="ml">Why it's +${t.prio}</span>${esc(reachText(t))}</div><div><span class="ml">Works together with</span>${t.with.length?t.with.map(w=>`<div class="wrow"><button class="wbtn" data-j="${TP.indexOf(w.t)}" style="--c:${w.t.col}"><span class="pn" aria-hidden="true">${w.t.pos?"+":"↻"}</span>${esc(w.t.chip)}</button><span class="wwhy">Both act on ${esc(nmL(w.sh))}.</span></div>`).join(""):"None. It shares fewer than two agents with any other turning point."}</div></div></div></div></div>`);
   div.selectAll("[data-tab]").on("click",function(e){e.stopPropagation();st.tab=this.dataset.tab;
     div.selectAll("[data-tab]").attr("aria-selected",function(){return this.dataset.tab===st.tab;});
     div.selectAll(".tpane").classed("on",(d,k,n)=>["r","s","c"][k]===st.tab);});
@@ -1052,10 +1124,10 @@ function showTurn(i,quiet){if(!st.tab)st.tab="r";st.tp=i;st.prio=false;renderLeg
   div.selectAll(".wbtn").on("click",function(e){e.stopPropagation();showTurn(+this.dataset.j);});
   div.select(".tprev").on("click",e=>{e.stopPropagation();stepTurn(-1);});
   div.select(".tnext").on("click",e=>{e.stopPropagation();stepTurn(1);});
-  const hgt=Math.min(1800,div.node().offsetHeight||1400), top=-hgt/2; fo.attr("y",top).attr("height",hgt+4);
+  const [hgt,kz]=fitCard(div), top=-hgt/2; fo.attr("y",top).attr("height",hgt+4);
   const ids=t.set.slice().sort((x,y)=>Math.sin(rad(A[x].ang))-Math.sin(rad(A[y].ang)));
   const n=ids.length, span=Math.min(hgt-160,n*44), yA=top+90;
-  const G=ids.map((id,k)=>{const a=A[id];const y=yA+(n>1?k*span/(n-1):span/2);const lr=labR(a),R=Math.max(800+k*14,lr+26),p0=P(lr,a.ang),p1=P(R,a.ang);
+  const G=ids.map((id,k)=>{const a=A[id];const y=yA+(n>1?k*span/(n-1):span/2);const lr=labR(a),R=Math.max(765+k*9,lr+26),p0=P(lr,a.ang),p1=P(R,a.ang);
     const th=Math.asin(Math.max(-0.98,Math.min(0.98,y/R)))*180/Math.PI,end=P(R,th);let d=th-a.ang;while(d>180)d-=360;while(d<-180)d+=360;
     return {k,p0,path:`M${p0[0]},${p0[1]}L${p1[0]},${p1[1]}A${R},${R} 0 0 ${d>0?1:0} ${end[0]},${end[1]}L${CARD.x},${y}`};});
   const reduce=quiet||matchMedia("(prefers-reduced-motion: reduce)").matches;
