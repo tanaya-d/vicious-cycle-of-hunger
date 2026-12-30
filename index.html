@@ -346,7 +346,7 @@ svg#wheel,svg#wheel.wide{aspect-ratio:auto;max-height:none;width:100%;height:100
         <span class="hint" id="hint">Hover an agent or a grid cell. Click to read the research. Click a goal's coloured band to zoom in.</span>
         <div class="modebar" id="modebar"></div>
         <div class="legend" id="legend"></div>
-          <button class="btn more" id="morebtn"></button>
+          <button class="btn more" id="morebtn">How to read this map</button>
         </div>
         <button class="chip back" id="backbtn">‹ Back</button>
         <div class="panel" id="panel" aria-live="polite"></div>
@@ -632,6 +632,7 @@ function zoomSector(s){const d=SDG[s];const pts=[];for(let a=d.a0;a<=d.a1;a+=6){
 const phone=()=>innerWidth<=1020;
 function setPanel(open){document.getElementById("layout").classList.toggle("solo",!open);document.querySelector(".side").scrollTop=0;}
 function closeDetails(){const z=st.mode==="explore";setPanel(false);if(z){clearSel();showDefault();svg.transition().duration(450).call(zoom.transform,d3.zoomIdentity);}}
+document.body.dataset.mode="explore";
 document.getElementById("backbtn").onclick=closeDetails;
 document.getElementById("morebtn").onclick=()=>{if(st.mode==="explore")showDefault();setPanel(true);};
 addEventListener("keydown",e=>{if(e.key==="Escape"&&st.mode==="explore")closeDetails();});
